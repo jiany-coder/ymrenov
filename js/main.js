@@ -18,4 +18,9 @@
     location.href = 'mailto:ymrenov76@gmail.com?subject=' + encodeURIComponent('Demande de devis - ' + v('type')) + '&body=' + encodeURIComponent(body);
     const n = f.querySelector('.fnote'); if (n) n.textContent = "Votre messagerie s'ouvre avec la demande prête. Si rien ne s'ouvre, écrivez à ymrenov76@gmail.com ou appelez le 07 69 62 68 03.";
   }));
+
+  const fs=d.querySelectorAll('.flt button');
+  fs.forEach(x=>x.addEventListener('click',()=>{const f=x.dataset.f;fs.forEach(y=>{y.classList.toggle('on',y===x);y.setAttribute('aria-pressed',y===x)});
+    d.querySelectorAll('[data-m]').forEach(e=>{e.hidden=!!f&&e.dataset.m!==f;e.classList.add('in')});
+    d.querySelectorAll('.blk').forEach(k=>k.hidden=!k.querySelector('[data-m]:not([hidden])'))}));
 }
